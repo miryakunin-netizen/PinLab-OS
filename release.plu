@@ -1,0 +1,9 @@
+09c6ae8252568153fbe8a6df2b3b447c25726db817eb0029e3dec83771bd05cb
+1 p5apps 217
+import p2core as c
+def open_app():
+    while True:
+        t=c.ms()//1000
+        c.show('Up %dh %02dm %02ds'%(t//3600,t//60%60,t%60),'RAM %d bytes'%c.gc.mem_free())
+        if c.key()==c.L:return
+        c.pause(80)
