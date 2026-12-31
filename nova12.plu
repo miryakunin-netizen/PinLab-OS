@@ -1,0 +1,21 @@
+deb6a8e4802466b5703349ed3e4f80af9f154b4f4ff26a322e23b464f97edddd
+N12 1 n12extra 619
+import p2core as c
+def open_app():
+    i=0
+    while True:
+        c.show('Online apps %d/2'%(i+1),('> Time zones','> Unit converter')[i])
+        k=c.wait()
+        if k==c.L:return
+        if k!=c.R:
+            i=1-i
+            continue
+        n=10 if i else c.zone
+        while True:
+            if i:c.show('%d km'%n,'%.2f miles'%(n*0.621371))
+            else:
+                t=(c.now()+(n-c.zone)*3600)%86400
+                c.show('UTC %+d'%n,'%02d:%02d'%(t//3600,t//60%60))
+            k=c.wait()
+            if k==c.L:break
+            n=max(0 if i else -12,min(999 if i else 14,n+(1 if k==c.U else -1)))
