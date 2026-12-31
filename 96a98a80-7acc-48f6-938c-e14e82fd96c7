@@ -1,0 +1,439 @@
+9f525ba3d95267b59f88864b49330e8397e8ff0cb765ced985ce68cc97429760
+N12 13 shop9 11169
+#@Star Catch|Catch the star|397
+#import p2core as c
+#def main():
+# import urandom
+# p=7
+# score=0
+# while True:
+#  x=urandom.getrandbits(4)
+#  start=c.ms()
+#  limit=max(950,3400-score*140)
+#  while c.diff(c.ms(),start)<limit:
+#   c.show(' '*x+'*',' '*p+'^')
+#   k=c.key()
+#   if k==c.L:return
+#   if k==c.U:p=(p-1)%16
+#   if k==c.D:p=(p+1)%16
+#   if x==p:break
+#  if p!=x:
+#   c.show('Stars %d'%score,'Game over')
+#   c.wait()
+#   return
+#  score+=1
+#@Last Stone|Take 1 or 2|307
+#import p2core as c
+#def main():
+# left=15
+# turn=1
+# take=1
+# while left:
+#  c.show('*'*left,'P%d  Take %d  >OK'%(turn,take))
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.R:
+#   left-=take
+#   if left:turn=3-turn
+#   take=1
+#  else:take=min(left,2 if k==c.D else 1)
+# c.show('Player %d wins'%turn,'Last stone')
+# c.wait()
+#@Moon Lander|Land softly|296
+#import p2core as c
+#def main():
+# h,v,f=48,0,14
+# while h>0:
+#  c.show('H%d V%d F%d'%(h,v,f),'^Burn vFall >Low')
+#  k=c.wait()
+#  if k==c.L:return
+#  burn=min(f,3 if k==c.U else 1 if k==c.R else 0)
+#  f-=burn
+#  v=max(0,v+1-burn)
+#  h-=v
+# c.show('Safe landing' if v<=2 else 'Crash','Speed %d'%v)
+# c.wait()
+#@Arrow Rush|Match arrows|382
+#import p2core as c
+#def main():
+# import urandom
+# score=0
+# t=c.ms()
+# while c.diff(c.ms(),t)<15000:
+#  goal=1+urandom.getrandbits(8)%3
+#  c.show(('    UP ^','   DOWN v','  RIGHT >')[goal-1],'Score %d'%score)
+#  while c.diff(c.ms(),t)<15000:
+#   k=c.key()
+#   if k==c.L:return
+#   if k:
+#    score+=1 if (k if k!=4 else 3)==goal else -1
+#    break
+# c.show('Time up','Score %d'%score)
+# c.wait()
+#@Treasure|Find the gem|349
+#import p2core as c
+#def main():
+# import urandom
+# x=urandom.getrandbits(4)
+# i=7
+# hint='4 tries'
+# n=4
+# while n:
+#  c.show('.'*i+'@'+'.'*(15-i),hint)
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.R:
+#   if i==x:break
+#   n-=1
+#   hint='Dist %d Left %d'%(abs(i-x),n)
+#  else:i=(i+(1 if k==c.D else -1))%16
+# c.show(' '*x+'*','Found!' if n else 'Missed')
+# c.wait()
+#@Double Dice|Race to 30|490
+#import p2core as c
+#def main():
+# import urandom
+# pts=[0,0]
+# p=bank=0
+# while True:
+#  c.show('P1 %d   P2 %d'%tuple(pts),'P%d +%d ^Roll >OK'%(p+1,bank))
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.U:
+#   v=1+urandom.getrandbits(8)%6
+#   c.show('Roll %d'%v,'Lost turn' if v==1 else 'Keep going')
+#   c.pause(450)
+#   if v!=1:
+#    bank+=v
+#    continue
+#   bank=0
+#  elif k!=c.R:continue
+#  pts[p]+=bank
+#  if pts[p]>=30:
+#   c.show('Player %d wins'%(p+1),str(pts[p]))
+#   c.wait()
+#   return
+#  p=1-p
+#  bank=0
+#@Fractions|Reduce a ratio|223
+#import p2core as c
+#def main():
+# x=c.choose('Numerator',6,1,99)
+# if not x:return
+# y=c.choose('Denominator',8,1,99)
+# if not y:return
+# a,b=x,y
+# while b:a,b=b,a%b
+# c.show('%d/%d = %d/%d'%(x,y,x//a,y//a),'%.4f'%(x/y))
+# c.wait()
+#@Roman|Roman numerals|402
+#import p2core as c
+#def main():
+# n=12
+# step=1
+# while True:
+#  v=n
+#  s=''
+#  for d,r in ((1000,'M'),(900,'CM'),(500,'D'),(400,'CD'),(100,'C'),(90,'XC'),(50,'L'),(40,'XL'),(10,'X'),(9,'IX'),(5,'V'),(4,'IV'),(1,'I')):
+#   s+=r*(v//d)
+#   v%=d
+#  c.show('%d Step %d'%(n,step),s)
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.R:step=step*10 if step<1000 else 1
+#  else:n=max(1,min(3999,n+(step if k==c.U else -step)))
+#@Square Quiz|Learn squares|249
+#import p2core as c
+#def main():
+# n=12
+# reveal=False
+# while True:
+#  c.show('%d x %d'%(n,n),str(n*n) if reveal else '> Reveal')
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.R:reveal=not reveal
+#  else:
+#   n=(n-1+(1 if k==c.U else -1))%99+1
+#   reveal=False
+#@Geometry|Area and edge|182
+#import p2core as c
+#def main():
+# a=c.choose('Width',5,1,99)
+# if not a:return
+# b=c.choose('Height',4,1,99)
+# if not b:return
+# c.show('Area %d'%(a*b),'Perimeter %d'%(2*(a+b)))
+# c.wait()
+#@Morse Tutor|A-Z code|400
+#import p2core as c
+#def main():
+# import p51core as a
+# codes='.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..'.split()
+# i=0
+# while True:
+#  c.show(chr(65+i)+'   '+codes[i],'> Listen')
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.R:
+#   for x in codes[i]:
+#    a.blip(650,85 if x=='.' else 255)
+#    c.pause(85)
+#  else:i=(i+(1 if k==c.D else -1))%26
+#@Discount|Sale price|277
+#import p2core as c
+#def main():
+# a=c.choose('Hundreds',5,0,99)
+# if a is None:return
+# b=c.choose('Last two digits',0,0,99)
+# if b is None:return
+# p=c.choose('Discount %',15,0,100)
+# if p is None:return
+# v=a*100+b
+# c.show('Pay %.2f'%(v*(100-p)/100),'Save %.2f'%(v*p/100))
+# c.wait()
+#@Lap Board|Track 5 laps|485
+#import p2core as c
+#def main():
+# c.show('5 laps','> Start')
+# if c.wait()!=c.R:return
+# t=c.ms()
+# laps=[]
+# while len(laps)<5:
+#  c.show('Lap %d > Split'%(len(laps)+1),'%.2f s'%(c.diff(c.ms(),t)/1000))
+#  k=c.key()
+#  if k==c.L:return
+#  if k==c.R:
+#   now=c.ms()
+#   laps.append(c.diff(now,t))
+#   t=now
+# i=laps.index(min(laps))
+# while True:
+#  c.show('Lap %d %s'%(i+1,'BEST' if laps[i]==min(laps) else ''),'%.3f s'%(laps[i]/1000))
+#  k=c.wait()
+#  if k==c.L:return
+#  i=(i+(1 if k==c.D else -1))%5
+#@Page Log|Save your page|280
+#import p2core as c
+#def main():
+# n=int(c.read('page41','1'))
+# while True:
+#  c.show('Page %d'%n,'^v Move  >Save')
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.R:
+#   c.save('page41',n)
+#   c.show('Bookmark saved',str(n))
+#   c.pause(550)
+#  else:n=max(1,min(9999,n+(1 if k==c.U else -1)))
+#@Weekday|Date finder|244
+#import p2core as c
+#def main():
+# import day10
+# n=day10.pick(day10.today())
+# if n is not None:
+#  import time
+#  c.show(day10.label(n),('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')[time.localtime(n*86400)[6]])
+#  c.wait()
+#@Break Bell|Work and rest|426
+#import p2core as c
+#def main():
+# import p51core as a
+# work=c.choose('Work minutes',20,1,60)
+# if not work:return
+# rest=c.choose('Rest minutes',5,1,30)
+# if not rest:return
+# while True:
+#  for title,n in (('Work',work),('Rest',rest)):
+#   t=c.ms()
+#   while True:
+#    left=n*60-c.diff(c.ms(),t)//1000
+#    if left<=0:break
+#    c.show(title,'%02d:%02d'%(left//60,left%60))
+#    if c.key()==c.L:return
+#    c.pause(60)
+#   a.blip(780,180)
+#@Pixel Banner|Moving text|402
+#import p2core as c
+#def main():
+# i=0
+# delay=170
+# p=0
+# while True:
+#  text=('   < NOVA >   ','   HELLO!   ','   * READY *   ','   PINLAB   ')[i]
+#  c.show((text*3)[p:p+16],'^v Text  >Speed')
+#  p=(p+1)%len(text)
+#  t=c.ms()
+#  while c.diff(c.ms(),t)<delay:
+#   k=c.key()
+#   if k==c.L:return
+#   if k==c.R:delay=90 if delay==170 else 170
+#   if k in (c.U,c.D):
+#    i=(i+(1 if k==c.D else -1))%4
+#    p=0
+#    break
+#@Tone Lab|Test speaker|220
+#import p2core as c
+#def main():
+# import p51core as a
+# f=440
+# while True:
+#  c.show('%d Hz'%f,'> Test 250 ms')
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.R:a.blip(f,250)
+#  else:f=max(120,min(1000,f+(20 if k==c.U else -20)))
+#@Beat Tap|Tap for BPM|358
+#import p2core as c
+#def main():
+# t=None
+# times=[]
+# while True:
+#  c.show('> Tap   ^ Reset',('%d BPM'%(60000*len(times)//sum(times))) if times else 'Tap twice')
+#  k=c.wait()
+#  if k==c.L:return
+#  if k==c.R:
+#   now=c.ms()
+#   if t is not None:
+#    d=c.diff(now,t)
+#    if 150<=d<=3000:times=(times+[d])[-6:]
+#    else:times=[]
+#   t=now
+#  else:
+#   t=None
+#   times=[]
+#@Signal LED|Flash Morse|515
+#import p2core as c
+#def main():
+# from machine import Pin
+# lamp=Pin(16,Pin.OUT)
+# codes='.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..'.split()
+# i=0
+# try:
+#  lamp.off()
+#  while True:
+#   c.show(chr(65+i)+'  '+codes[i],'> Send on GPIO16')
+#   k=c.wait()
+#   if k==c.L:return
+#   if k==c.R:
+#    for x in codes[i]:
+#     lamp.value(1)
+#     c.pause(130 if x=='.' else 390)
+#     lamp.off()
+#     c.pause(130)
+#   else:i=(i+(1 if k==c.D else -1))%26
+# finally:lamp.off()
+import p2core as c
+import sys,os,gc
+def info(i):
+ if i>=21:
+  with open('shop9.py') as f:
+   pos=0
+   while True:
+    line=f.readline()
+    if not line:raise ValueError('No item')
+    pos+=len(line)
+    if line.startswith('#@'):
+     if i==21:
+      title,desc,n=line[2:].strip().split('|')
+      return title,desc,pos,int(n),None
+     i-=1
+ if i==20:return ('LED Studio','GPIO16 lights',0,931,b'dfbf233201bd5a0c34636547f96a3a1b758104a9bff3185b0b54f26a2fa5a0e1')
+ if i>=12:
+  from cat9 import catalog
+  return catalog[i-12]
+ with open('bonus12.dat') as f:
+  for j in range(i+1):row=f.readline()
+ a,b,p,n,h=row.strip().split('|')
+ return a,b,int(p),int(n),h.encode()
+def name(i):
+ if i>=21:return 'x41app%d'%(i-21)
+ if i==20:return 'ledstudio21'
+ return 'nova9a%d'%(i-12) if i>=12 else 'b12app%d'%i
+def install(i):
+ import uhashlib,ubinascii
+ dest=name(i)+'.py'
+ if dest in os.listdir():return
+ title,desc,pos,size,digest=info(i)
+ h=uhashlib.sha256()
+ with open('shop9.py' if i>=21 else 'led21.pack' if i==20 else 'shop9.pack' if i>=12 else 'bonus12.pack','rb') as src:
+  src.seek(pos)
+  with open('shop9.tmp','wb') as out:
+   left=size
+   while left:
+    part=src.readline()[1:] if i>=21 else src.read(min(left,128))
+    if not part or len(part)>left or out.write(part)!=len(part):raise OSError('Storage full')
+    h.update(part)
+    left-=len(part)
+    n=(size-left)*14//size
+    c.show('Installing...','['+'#'*n+'-'*(14-n)+']')
+ if digest and ubinascii.hexlify(h.digest())!=digest:raise ValueError('Bad package')
+ os.rename('shop9.tmp',dest)
+ c.show(title,'Installed!')
+ c.pause(650)
+def launch(i):
+ key=name(i)
+ gc.collect()
+ try:__import__(key).main()
+ finally:
+  if key in sys.modules:del sys.modules[key]
+  gc.collect()
+def detail(i):
+ title,desc,pos,size,digest=info(i)
+ page=0
+ path=name(i)+'.py'
+ while True:
+  ready=path in os.listdir()
+  options=('Open',desc,'%d B   v1.0'%size,'Remove') if ready else ('Install',desc,'%d B   v1.0'%size)
+  c.show(title,('> ' if page in (0,3) else '  ')+options[page])
+  k=c.wait()
+  if k==c.L:return
+  if k==c.R:
+   if page==0:
+    if ready:launch(i)
+    else:install(i)
+   elif page==3:
+    c.show('Remove '+title,'< No      > Yes')
+    if c.wait()==c.R:
+     os.remove(path)
+     return
+   else:page=0
+  else:page=(page+(1 if k==c.D else -1))%len(options)
+def browse(title,items,mine=False):
+ j=0
+ while True:
+  files=os.listdir()
+  ids=[]
+  for i in items:
+   if mine:
+    if name(i)+'.py' in files:ids.append(i)
+   elif i>=21 or i==20 and 'led21.pack' in files or 12<=i<20 or i<12 and 'bonus12.pack' in files:ids.append(i)
+  if not ids:
+   c.show('No apps yet','< Back')
+   c.wait()
+   return
+  j%=len(ids)
+  i=ids[j]
+  prefix='> ' if mine else '* ' if name(i)+'.py' in files else '+ '
+  c.show('%s %02d/%02d'%(title,j+1,len(ids)),prefix+info(i)[0])
+  k=c.wait()
+  if k==c.L:return
+  if k==c.R:
+   del files,ids
+   gc.collect()
+   if mine:launch(i)
+   else:detail(i)
+  else:j+=1 if k==c.D else -1
+def store():
+ cats=(('New 20',21,41),('Games',21,27),('Study',27,32),('Tools',32,37),('Creative',37,41),('Classic',0,21),('My apps',0,41))
+ i=0
+ while True:
+  title,a,b=cats[i]
+  c.show('Nova Store  %d/7'%(i+1),'> '+title)
+  k=c.wait()
+  if k==c.L:return
+  if k==c.R:
+   if i==6:apps()
+   elif i==5:browse(title,[20]+list(range(20)))
+   else:browse(title,range(a,b))
+  else:i=(i+(1 if k==c.D else -1))%len(cats)
+def apps():browse('My apps',range(41),True)
